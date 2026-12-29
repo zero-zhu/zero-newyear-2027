@@ -1,0 +1,1798 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云桥科技｜基础软件底座与政企数字化</title>
+<meta name="description" content="云桥科技专注基础软件底座与政企数字化，以自主可控的云原生底座、数据要素平台与政企智能体，服务数字政府、能源、交通、金融等关键行业。">
+<meta name="theme-color" content="#081521">
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<style>
+/* ============================================================
+   云桥科技 · 官网首页
+   设计基调：深蓝灰 / 暖纸白 / 铜色点缀；衬线标题 + 无衬线正文
+   ============================================================ */
+:root{
+  --navy-950:#06101A;
+  --navy-900:#081521;
+  --navy-850:#0A1927;
+  --navy-800:#0C1D2E;
+  --navy-700:#11273B;
+  --navy-600:#1A3650;
+  --ink:#0B1B2B;
+  --ink-soft:#22374B;
+  --slate:#45586A;
+  --slate-light:#6B7C8D;
+  --mist:#A4B5C5;
+  --mist-dim:#748A9E;
+  --ivory:#F1ECE3;
+  --paper:#F3EFE7;
+  --paper-deep:#EAE4D9;
+  --card:#FAF7F2;
+  --line-dark:rgba(236,230,220,.12);
+  --line-light:rgba(11,27,43,.12);
+  --line-strong:rgba(11,27,43,.2);
+  --copper:#C98B5E;
+  --copper-light:#E0B08A;
+  --copper-ink:#985830;
+  --copper-deep:#7A4422;
+  --font-display:"Noto Serif SC","Noto Serif CJK SC","Source Han Serif SC","Songti SC","STZhongsong","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif;
+  --font-mono:"SFMono-Regular","Cascadia Mono","Roboto Mono","JetBrains Mono",Consolas,"Liberation Mono",monospace;
+  --font-num:"DIN Alternate","Bahnschrift","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --container:1240px;
+  --gutter:40px;
+  --header-h:84px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
+  background:var(--navy-950);
+}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--font-sans);
+  font-size:16px;
+  line-height:1.75;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+body.menu-open{overflow:hidden}
+h1,h2,h3,h4,p,ul,ol,figure,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+svg{display:block}
+::selection{background:var(--copper);color:var(--navy-950)}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px;border-radius:2px}
+.container{width:min(calc(100% - (var(--gutter) * 2)),var(--container));margin-inline:auto}
+.skip-link{
+  position:fixed;left:16px;top:12px;z-index:300;padding:10px 16px;
+  background:var(--copper);color:var(--navy-950);font-size:14px;font-weight:600;
+  transform:translateY(-200%);transition:transform .25s var(--ease);
+}
+.skip-link:focus{transform:none}
+[id]{scroll-margin-top:calc(var(--header-h) + 20px)}
+
+/* ---------- 入场初始态（仅在 JS 可用时隐藏，保证无 JS 可读） ---------- */
+.js [data-reveal]{opacity:0}
+.js .hero-title .char{opacity:0;transform:translateY(118%) rotate(3deg)}
+.js [data-hero-fade]{opacity:0;transform:translateY(18px)}
+.js [data-stack-layer],
+.js .stack-topline,
+.js .stack-foot,
+.js .hero-arcs{opacity:0}
+
+/* ---------- 顶部进度条与导航 ---------- */
+.scroll-progress{
+  position:fixed;left:0;right:0;top:0;height:2px;z-index:130;
+  background:linear-gradient(90deg,var(--copper-ink),var(--copper-light));
+  transform:scaleX(0);transform-origin:0 50%;pointer-events:none;
+}
+.site-header{
+  --header-h:84px;
+  position:fixed;left:0;right:0;top:0;z-index:100;
+  height:var(--header-h);
+  border-bottom:1px solid transparent;
+  transition:height .35s var(--ease),background-color .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+.site-header.is-scrolled{
+  --header-h:68px;
+  background:var(--navy-900);
+  border-bottom-color:rgba(236,230,220,.1);
+  box-shadow:0 16px 40px -24px rgba(0,0,0,.7);
+}
+.nav-bar{
+  height:100%;display:flex;align-items:center;justify-content:space-between;gap:28px;
+}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.brand-mark{width:38px;height:38px;flex:none;color:var(--ivory);transition:width .35s var(--ease),height .35s var(--ease)}
+.brand-text{display:flex;flex-direction:column;gap:4px;line-height:1}
+.brand-text strong{
+  font-family:var(--font-display);font-size:20px;font-weight:700;
+  letter-spacing:.12em;color:var(--ivory);white-space:nowrap;
+}
+.brand-text small{
+  font:500 9px/1 var(--font-mono);letter-spacing:.22em;color:#8FA3B5;white-space:nowrap;
+}
+.site-header.is-scrolled .brand-mark{width:32px;height:32px}
+.site-header.is-scrolled .brand-text strong{font-size:18px}
+.main-nav{display:flex;align-items:center;gap:38px}
+.main-nav a{
+  position:relative;padding:9px 0;font-size:14.5px;letter-spacing:.05em;
+  color:#C6D2DE;transition:color .25s ease;
+}
+.main-nav a::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:1px;
+  background:var(--copper-light);transform:scaleX(0);transform-origin:0 50%;
+  transition:transform .32s var(--ease);
+}
+.main-nav a:hover{color:#F4EFE6}
+.main-nav a:hover::after{transform:scaleX(1)}
+.nav-actions{display:flex;align-items:center;gap:20px}
+.nav-phone{
+  display:inline-flex;align-items:center;gap:9px;
+  font:500 13px/1 var(--font-num);letter-spacing:.07em;color:#AFC0CF;
+  transition:color .25s ease;
+}
+.nav-phone::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--copper)}
+.nav-phone:hover{color:var(--copper-light)}
+
+/* ---------- 按钮 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  height:52px;padding:0 26px;border:1px solid transparent;border-radius:4px;
+  font-family:var(--font-sans);font-size:15px;font-weight:600;letter-spacing:.05em;line-height:1;
+  white-space:nowrap;cursor:pointer;
+  transition:translate .3s var(--ease),background-color .25s ease,border-color .25s ease,color .25s ease,box-shadow .3s ease;
+}
+.btn svg{width:17px;height:17px;flex:none;transition:transform .3s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-primary{
+  background:var(--copper);color:#081521;
+  box-shadow:0 16px 32px -16px rgba(201,139,94,.7);
+}
+.btn-primary:hover{
+  background:var(--copper-light);translate:0 -2px;
+  box-shadow:0 20px 38px -16px rgba(201,139,94,.8);
+}
+.btn-ghost{
+  background:transparent;border-color:rgba(236,230,220,.24);color:var(--ivory);
+}
+.btn-ghost:hover{
+  border-color:rgba(224,176,138,.7);color:var(--copper-light);
+  background:rgba(201,139,94,.07);translate:0 -2px;
+}
+.btn-sm{height:42px;padding:0 18px;font-size:13.5px;gap:8px}
+.btn-sm svg{width:15px;height:15px}
+
+/* ---------- 移动端菜单 ---------- */
+.menu-toggle{
+  display:none;position:relative;width:42px;height:42px;flex:none;
+  border:1px solid rgba(236,230,220,.22);border-radius:4px;
+}
+.menu-toggle span{
+  position:absolute;left:11px;right:11px;height:1.5px;background:var(--ivory);
+  transition:top .3s var(--ease),transform .3s var(--ease);
+}
+.menu-toggle span:nth-child(1){top:15px}
+.menu-toggle span:nth-child(2){top:25px}
+.site-header.menu-open .menu-toggle span:nth-child(1){top:20px;transform:rotate(45deg)}
+.site-header.menu-open .menu-toggle span:nth-child(2){top:20px;transform:rotate(-45deg)}
+.mobile-menu{
+  position:fixed;left:0;right:0;top:var(--header-h);bottom:0;z-index:99;
+  display:flex;flex-direction:column;overflow-y:auto;
+  padding:22px var(--gutter) 34px;
+  background:var(--navy-900);
+  border-top:1px solid rgba(236,230,220,.08);
+  opacity:0;visibility:hidden;transform:translateY(-10px);
+  transition:opacity .3s ease,transform .35s var(--ease),visibility .3s;
+}
+.site-header.menu-open .mobile-menu{opacity:1;visibility:visible;transform:none}
+.mobile-nav{display:flex;flex-direction:column}
+.mobile-nav a{
+  display:flex;align-items:baseline;gap:16px;padding:19px 0;
+  border-bottom:1px solid rgba(236,230,220,.1);
+  font-family:var(--font-display);font-size:26px;font-weight:600;
+  letter-spacing:.05em;color:var(--ivory);
+}
+.mobile-nav a span{font:500 11px/1 var(--font-mono);letter-spacing:.12em;color:var(--copper)}
+.mobile-menu-foot{margin-top:auto;padding-top:34px;display:flex;flex-direction:column;gap:16px}
+.mobile-menu-foot .btn{width:100%}
+.mobile-contact{
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding-top:6px;font-size:13px;color:#8FA3B5;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;isolate;overflow:hidden;
+  min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;
+  padding-top:calc(84px + 68px);
+  color:var(--ivory);
+  background:
+    radial-gradient(760px 620px at 78% 22%,rgba(201,139,94,.17),transparent 64%),
+    radial-gradient(900px 760px at 2% 96%,rgba(35,80,116,.3),transparent 68%),
+    linear-gradient(155deg,#0A1A2A 0%,#07131F 52%,#0A1826 100%);
+}
+.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.hero-bg::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(236,230,220,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(236,230,220,.04) 1px,transparent 1px);
+  background-size:76px 76px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 78% at 62% 42%,#000 10%,transparent 76%);
+  mask-image:radial-gradient(ellipse 80% 78% at 62% 42%,#000 10%,transparent 76%);
+}
+.hero-bg::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:38%;
+  background:linear-gradient(180deg,transparent,rgba(4,10,17,.55));
+}
+.hero-arcs-pos{
+  position:absolute;width:900px;height:900px;right:-150px;top:49%;
+  transform:translateY(-50%);pointer-events:none;
+}
+.hero-arcs{width:100%;height:100%;opacity:.9;will-change:transform}
+.orbit-spin{transform-origin:450px 450px;transform-box:view-box;animation:orbit-spin 120s linear infinite}
+@keyframes orbit-spin{to{transform:rotate(360deg)}}
+
+.hero-grid{
+  flex:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+  align-items:center;gap:44px;padding-top:6px;padding-bottom:54px;
+}
+.hero-copy{position:relative;z-index:2;padding:10px 0 4px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:14px;margin-bottom:26px;
+  font-size:13px;letter-spacing:.19em;color:#B9C7D5;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--copper);flex:none}
+.hero-title{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(2.8rem,6.25vw,5.5rem);
+  line-height:1.15;letter-spacing:.015em;color:#F5F0E7;
+  margin-bottom:28px;
+}
+.hero-title .line{display:flex;align-items:baseline;white-space:nowrap}
+.char-mask{
+  display:inline-block;overflow:hidden;
+  padding:.08em .06em .14em;margin:-.08em -.06em -.14em;
+}
+.char{display:inline-block;transform-origin:0% 100%;will-change:transform,opacity}
+.char.accent{color:var(--copper-light)}
+.hero-lead{
+  max-width:520px;margin-bottom:36px;
+  font-size:16.5px;line-height:1.92;letter-spacing:.02em;color:#A7B8C7;
+  text-wrap:balance;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
+.hero-trust{display:flex;flex-wrap:wrap;gap:10px 26px;font-size:13px;letter-spacing:.05em;color:#8FA3B5}
+.hero-trust li{display:flex;align-items:center;gap:9px}
+.hero-trust li::before{content:"";width:4px;height:4px;background:var(--copper);transform:rotate(45deg);flex:none}
+
+/* Hero 右侧：数字底座层叠图 */
+.hero-visual{
+  position:relative;z-index:2;display:flex;align-items:center;justify-content:center;
+  min-height:556px;
+}
+.stack-shell{position:relative;width:min(100%,462px);z-index:2}
+.stack-topline{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding-bottom:18px;margin-bottom:24px;border-bottom:1px solid rgba(236,230,220,.11);
+  font:500 10px/1 var(--font-mono);letter-spacing:.16em;color:#7E93A6;text-transform:uppercase;
+}
+.live{display:inline-flex;align-items:center;gap:8px;color:#D3A583;white-space:nowrap}
+.live i{
+  width:6px;height:6px;border-radius:50%;background:var(--copper);flex:none;
+  box-shadow:0 0 0 0 rgba(201,139,94,.45);animation:live-pulse 2.8s ease-out infinite;
+}
+@keyframes live-pulse{
+  0%{box-shadow:0 0 0 0 rgba(201,139,94,.45)}
+  70%{box-shadow:0 0 0 7px rgba(201,139,94,0)}
+  100%{box-shadow:0 0 0 0 rgba(201,139,94,0)}
+}
+.stack-layers{display:flex;flex-direction:column;align-items:center;gap:12px}
+.stack-layer{
+  width:var(--w);position:relative;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:17px 20px 17px 22px;border-radius:8px;
+  background:linear-gradient(135deg,#11263A 0%,#0C1C2C 100%);
+  border:1px solid rgba(236,230,220,.11);
+  box-shadow:0 22px 44px -22px rgba(0,0,0,.72),inset 0 1px 0 rgba(236,230,220,.05);
+  transition:border-color .3s ease,background-color .3s ease;
+}
+.stack-layer::before{
+  content:"";position:absolute;left:0;top:15px;bottom:15px;width:2px;
+  border-radius:2px;background:rgba(236,230,220,.16);
+}
+.stack-layer:hover{border-color:rgba(224,176,138,.45)}
+.stack-layer.is-core{
+  border-color:rgba(213,155,110,.6);
+  background:linear-gradient(115deg,rgba(201,139,94,.24) 0%,#11263A 46%,#0C1C2C 100%);
+  box-shadow:0 26px 50px -22px rgba(0,0,0,.8),0 0 0 1px rgba(201,139,94,.08),inset 0 1px 0 rgba(236,230,220,.08);
+}
+.stack-layer.is-core::before{background:var(--copper);box-shadow:0 0 14px rgba(201,139,94,.55)}
+.layer-main{display:flex;flex-direction:column;gap:5px;min-width:0}
+.layer-idx{font:500 10px/1 var(--font-mono);letter-spacing:.14em;color:var(--copper-light)}
+.layer-name{
+  font-family:var(--font-display);font-size:20px;font-weight:600;line-height:1.25;
+  letter-spacing:.04em;color:#F1ECE3;white-space:nowrap;
+}
+.layer-sub{font-size:12px;line-height:1.4;letter-spacing:.03em;color:#8FA3B5;white-space:nowrap}
+.layer-glyph{display:flex;align-items:flex-end;gap:4px;height:24px;flex:none}
+.layer-glyph i{display:block;width:4px;border-radius:1px;background:rgba(236,230,220,.24)}
+.layer-glyph i:nth-child(1){height:8px}
+.layer-glyph i:nth-child(2){height:14px}
+.layer-glyph i:nth-child(3){height:19px}
+.layer-glyph i:nth-child(4){height:24px}
+.layer-glyph i.on{background:var(--copper)}
+.stack-foot{
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-top:18px;margin-top:24px;border-top:1px solid rgba(236,230,220,.11);
+  font:500 10px/1.5 var(--font-mono);letter-spacing:.12em;color:#7E93A6;
+}
+.stack-foot b{font-weight:500;color:#B9C7D5}
+
+.hero-sectors{
+  position:relative;z-index:2;display:flex;align-items:center;gap:28px;
+  padding:21px 0 25px;border-top:1px solid rgba(236,230,220,.1);
+  font-size:13px;color:#9DB0C2;
+}
+.hero-sectors .sectors-label{
+  flex:none;padding-right:28px;border-right:1px solid rgba(236,230,220,.12);
+  font:500 10px/1 var(--font-mono);letter-spacing:.18em;color:#70879B;white-space:nowrap;
+}
+.hero-sectors ul{display:flex;flex-wrap:wrap;gap:10px 34px}
+.hero-sectors li{display:flex;align-items:center;gap:10px;letter-spacing:.08em;color:#B4C3D1;white-space:nowrap}
+.hero-sectors li::before{content:"";width:16px;height:1px;background:rgba(201,139,94,.65);flex:none}
+
+/* ============================================================
+   通用 Section 头部
+   ============================================================ */
+.section{padding:118px 0}
+.section-head{margin-bottom:56px}
+.section-kicker{
+  display:flex;align-items:center;gap:14px;margin-bottom:24px;
+  font:500 11px/1 var(--font-mono);letter-spacing:.18em;color:var(--slate-light);text-transform:uppercase;
+}
+.section-kicker span{color:var(--copper-ink)}
+.section-kicker::after{content:"";width:46px;height:1px;background:currentColor;opacity:.35}
+.section-head-row{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:56px;align-items:end}
+.section-head h2{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(2.05rem,3.8vw,3.4rem);line-height:1.3;letter-spacing:.01em;color:var(--ink);
+}
+.section-head .lead{max-width:500px;padding-bottom:6px;font-size:15.5px;line-height:1.92;color:var(--slate);text-wrap:pretty}
+.section-head.light h2{color:var(--ivory)}
+.section-head.light .lead{color:var(--mist)}
+.section-kicker.light{color:var(--mist-dim)}
+.section-kicker.light span{color:var(--copper)}
+
+/* ============================================================
+   01 核心产品
+   ============================================================ */
+.products{
+  position:relative;background:
+    radial-gradient(820px 520px at 92% 0%,rgba(201,139,94,.09),transparent 62%),
+    linear-gradient(180deg,#F5F1E9 0%,var(--paper) 100%);
+  border-top:1px solid rgba(11,27,43,.08);
+}
+.product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:start}
+.product-card{
+  position:relative;display:flex;flex-direction:column;
+  background:var(--card);border:1px solid rgba(11,27,43,.13);border-radius:10px;overflow:hidden;
+  box-shadow:0 2px 0 rgba(11,27,43,.02);
+  transition:translate .38s var(--ease),box-shadow .38s var(--ease),border-color .3s ease;
+}
+.product-card:hover{
+  translate:0 -8px;
+  border-color:rgba(152,88,48,.42);
+  box-shadow:0 34px 64px -30px rgba(11,27,43,.42),0 12px 24px -18px rgba(11,27,43,.25);
+}
+.product-art{
+  position:relative;height:196px;flex:none;overflow:hidden;
+  border-bottom:1px solid rgba(11,27,43,.1);
+}
+.product-art::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background-image:
+    linear-gradient(rgba(236,230,220,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(236,230,220,.05) 1px,transparent 1px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse 75% 85% at 50% 50%,#000 10%,transparent 78%);
+  mask-image:radial-gradient(ellipse 75% 85% at 50% 50%,#000 10%,transparent 78%);
+}
+.art-base{
+  background:radial-gradient(70% 90% at 50% 112%,rgba(201,139,94,.28),transparent 62%),linear-gradient(150deg,#11283D 0%,#0A1827 100%);
+}
+.art-data{
+  background:radial-gradient(56% 74% at 50% 50%,rgba(54,112,154,.26),transparent 66%),linear-gradient(150deg,#0F2438 0%,#091724 100%);
+}
+.art-agent{
+  background:radial-gradient(62% 80% at 52% 52%,rgba(201,139,94,.19),transparent 66%),linear-gradient(150deg,#11283D 0%,#0A1827 100%);
+}
+.art-index{
+  position:absolute;left:20px;top:18px;z-index:3;
+  font:600 11px/1 var(--font-mono);letter-spacing:.14em;color:var(--copper-light);
+}
+.art-code{
+  position:absolute;right:20px;top:18px;z-index:3;
+  font:500 9.5px/1 var(--font-mono);letter-spacing:.16em;color:#7F95A9;
+}
+
+/* 产品图 01：等距层叠基座 */
+.iso-scene{position:absolute;inset:0;z-index:1;perspective:760px;perspective-origin:50% 42%}
+.iso-stage{
+  position:absolute;left:50%;top:55%;width:136px;height:136px;margin:-68px 0 0 -68px;
+  transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(-45deg);
+}
+.iso-plate{
+  position:absolute;inset:0;border-radius:11px;
+  border:1px solid rgba(236,230,220,.2);
+  background:linear-gradient(135deg,rgba(34,68,98,.94),rgba(11,27,43,.96));
+  box-shadow:0 16px 22px -10px rgba(0,0,0,.65);
+  transition:transform .5s var(--ease),border-color .4s ease;
+}
+.iso-plate.p1{transform:translateZ(-27px)}
+.iso-plate.p2{transform:translateZ(-9px)}
+.iso-plate.p3{transform:translateZ(9px)}
+.iso-plate.p4{
+  transform:translateZ(27px);border-color:rgba(224,176,138,.82);
+  background:linear-gradient(135deg,rgba(201,139,94,.5),rgba(18,42,64,.96));
+  box-shadow:0 0 34px rgba(201,139,94,.3),0 16px 22px -10px rgba(0,0,0,.55);
+}
+.iso-pin{
+  position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  background:var(--copper-light);transform:translateZ(34px);
+  box-shadow:0 0 0 6px rgba(201,139,94,.2),0 0 22px rgba(201,139,94,.85);
+}
+.product-card:hover .iso-plate.p1{transform:translateZ(-36px)}
+.product-card:hover .iso-plate.p2{transform:translateZ(-12px)}
+.product-card:hover .iso-plate.p3{transform:translateZ(12px)}
+.product-card:hover .iso-plate.p4{transform:translateZ(36px)}
+
+/* 产品图 02：数据轨道 */
+.orbit-art{position:absolute;left:50%;top:50%;width:min(82%,330px);height:auto;transform:translate(-50%,-50%);z-index:1}
+.orbit-art .node{transition:fill .3s ease,stroke .3s ease}
+.product-card:hover .orbit-art .node-core{fill:#E7BE9B}
+
+/* 产品图 03：智能矩阵 */
+.mosaic-wrap{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;padding-top:10px}
+.mosaic-wrap::before{
+  content:"";position:absolute;width:190px;height:150px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(201,139,94,.28),transparent);filter:blur(6px);
+}
+.mosaic{position:relative;display:grid;grid-template-columns:repeat(9,16px);grid-auto-rows:16px;gap:7px}
+.mosaic i{display:block;border-radius:2px;background:rgba(236,230,220,.08)}
+.mosaic i.m{background:rgba(201,139,94,.36)}
+.mosaic i.c{
+  background:linear-gradient(135deg,#E7BE9B,#B9784C);
+  box-shadow:0 0 16px rgba(201,139,94,.38);
+  transition:filter .35s ease,box-shadow .35s ease;
+}
+.product-card:hover .mosaic i.c{filter:brightness(1.12);box-shadow:0 0 22px rgba(201,139,94,.6)}
+
+.product-body{display:flex;flex-direction:column;flex:1;padding:24px 27px 22px}
+.product-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px;
+  font:500 10px/1 var(--font-mono);letter-spacing:.15em;color:var(--slate-light);text-transform:uppercase;
+}
+.product-meta .product-no{color:var(--copper-ink)}
+.product-title{
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin-bottom:12px;
+  font-family:var(--font-display);font-weight:700;color:var(--ink);
+}
+.product-title .p-name{font-size:26px;line-height:1.3;letter-spacing:.02em}
+.product-title .p-sub{font-family:var(--font-sans);font-size:12.5px;font-weight:500;letter-spacing:.06em;color:var(--slate-light)}
+.product-desc{font-size:14.5px;line-height:1.82;color:var(--slate);letter-spacing:.01em;text-wrap:pretty}
+.tag-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tag-list li{
+  padding:6px 11px;border:1px solid rgba(11,27,43,.14);border-radius:3px;
+  font-size:12px;line-height:1;letter-spacing:.05em;color:var(--ink-soft);background:rgba(255,255,255,.45);
+}
+.product-detail{padding-top:4px}
+.detail-list{margin-top:18px;border-top:1px solid rgba(11,27,43,.12)}
+.detail-list li{
+  display:flex;align-items:flex-start;gap:12px;padding:11px 0;
+  border-bottom:1px solid rgba(11,27,43,.09);
+  font-size:13.5px;line-height:1.65;color:var(--ink-soft);
+}
+.detail-list li span{flex:none;font:500 10px/1.9 var(--font-mono);letter-spacing:.08em;color:var(--copper-ink)}
+.card-toggle{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;
+  margin-top:22px;padding-top:17px;border-top:1px solid rgba(11,27,43,.13);
+  font-size:13.5px;font-weight:600;letter-spacing:.06em;color:var(--ink);
+  transition:color .25s ease;
+}
+.card-toggle:hover{color:var(--copper-ink)}
+.toggle-icon{position:relative;width:15px;height:15px;flex:none}
+.toggle-icon i{position:absolute;left:0;top:7px;width:15px;height:1.5px;background:currentColor;transition:transform .32s var(--ease)}
+.toggle-icon i:nth-child(2){transform:rotate(90deg)}
+.card-toggle[aria-expanded="true"] .toggle-icon i:nth-child(2){transform:rotate(0deg)}
+
+/* ============================================================
+   02 数据指标
+   ============================================================ */
+.metrics{
+  position:relative;overflow:hidden;color:var(--ivory);
+  background:
+    radial-gradient(760px 520px at 86% 8%,rgba(201,139,94,.14),transparent 62%),
+    radial-gradient(760px 620px at 0% 100%,rgba(35,80,116,.26),transparent 66%),
+    linear-gradient(155deg,#0A1A2A 0%,#07131F 58%,#0A1826 100%);
+  padding:110px 0 88px;
+}
+.metrics::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(236,230,220,.032) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(236,230,220,.032) 1px,transparent 1px);
+  background-size:76px 76px;
+  -webkit-mask-image:radial-gradient(ellipse 85% 85% at 55% 40%,#000 10%,transparent 78%);
+  mask-image:radial-gradient(ellipse 85% 85% at 55% 40%,#000 10%,transparent 78%);
+}
+.metrics-arc{
+  position:absolute;right:-190px;top:50%;width:760px;height:760px;transform:translateY(-50%);
+  opacity:.7;pointer-events:none;
+}
+.metrics .container{position:relative;z-index:1}
+.metrics .section-head{margin-bottom:60px}
+.metric-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  border-top:1px solid rgba(236,230,220,.14);
+}
+.metric{
+  position:relative;padding:28px 30px 6px 0;
+}
+.metric + .metric{padding-left:30px;border-left:1px solid rgba(236,230,220,.11)}
+.metric::before{
+  content:"";position:absolute;left:0;right:0;top:-1px;height:1px;
+  background:linear-gradient(90deg,var(--copper),rgba(201,139,94,0));
+  transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s var(--ease) .2s;
+}
+.metric + .metric::before{left:30px}
+.metric-grid.is-live .metric::before{transform:scaleX(1)}
+.metric-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:20px}
+.metric-idx{font:500 10px/1 var(--font-mono);letter-spacing:.16em;color:var(--copper-light)}
+.metric-en{font:500 9.5px/1 var(--font-mono);letter-spacing:.16em;color:#6F869A;text-transform:uppercase}
+.metric-value{
+  display:flex;align-items:baseline;min-height:1em;margin-bottom:20px;
+  font-family:var(--font-num);font-weight:500;
+  font-size:clamp(2.75rem,5.5vw,5rem);line-height:1;letter-spacing:-.025em;
+  color:#F5F0E7;font-variant-numeric:tabular-nums;
+}
+.metric-fallback{display:inline-flex;align-items:baseline;font-family:inherit;font-weight:inherit;letter-spacing:inherit}
+.num-suffix{
+  margin-left:.07em;font-size:.46em;font-weight:500;line-height:1;letter-spacing:0;
+  color:var(--copper-light);transform-origin:0 100%;
+}
+.reel{display:inline-block;width:.58em;height:1em;overflow:hidden;flex:none;vertical-align:top;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 10%,#000 90%,transparent 100%)}
+.reel-track{display:flex;flex-direction:column;will-change:transform}
+.reel-track span{display:block;height:1em;line-height:1;text-align:center;flex:none}
+.num-dot{display:inline-block;width:.3em;text-align:center;line-height:1;flex:none}
+.metric h3{
+  margin-bottom:8px;font-family:var(--font-display);font-size:20px;font-weight:600;
+  line-height:1.4;letter-spacing:.04em;color:#EDE7DE;
+}
+.metric p{max-width:250px;font-size:13.5px;line-height:1.8;color:#8FA3B5}
+.metric-note{
+  margin-top:46px;padding-top:18px;border-top:1px solid rgba(236,230,220,.08);
+  font-size:12px;letter-spacing:.04em;color:#687F93;
+}
+
+/* ============================================================
+   03 客户与能力
+   ============================================================ */
+.clients{
+  position:relative;
+  background:
+    radial-gradient(760px 520px at 6% 4%,rgba(201,139,94,.08),transparent 62%),
+    linear-gradient(180deg,#F5F1E9 0%,var(--paper) 46%,#EFEAE1 100%);
+  border-top:1px solid rgba(11,27,43,.08);
+  padding-bottom:0;
+}
+.block-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  margin-bottom:22px;
+}
+.block-title{
+  display:flex;align-items:center;gap:12px;
+  font:600 11px/1 var(--font-mono);letter-spacing:.18em;color:var(--ink-soft);text-transform:uppercase;
+}
+.block-title::before{content:"";width:8px;height:8px;background:var(--copper-ink);flex:none}
+.block-note{font-size:12.5px;letter-spacing:.04em;color:var(--slate-light)}
+
+/* 典型场景 */
+.solutions{margin-bottom:78px}
+.sol-panel{
+  position:relative;overflow:hidden;border-radius:12px;
+  background:
+    radial-gradient(620px 460px at 92% 0%,rgba(201,139,94,.16),transparent 64%),
+    linear-gradient(150deg,#0E2134 0%,#091724 100%);
+  border:1px solid rgba(236,230,220,.09);
+  box-shadow:0 34px 70px -42px rgba(11,27,43,.6);
+}
+.sol-panel::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(236,230,220,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(236,230,220,.035) 1px,transparent 1px);
+  background-size:52px 52px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 90% at 70% 30%,#000 10%,transparent 78%);
+  mask-image:radial-gradient(ellipse 80% 90% at 70% 30%,#000 10%,transparent 78%);
+}
+.sol-slide{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  gap:48px;align-items:center;padding:46px 48px 44px;
+}
+.sol-kicker{
+  margin-bottom:18px;font:500 10.5px/1 var(--font-mono);letter-spacing:.17em;
+  color:var(--copper-light);text-transform:uppercase;
+}
+.sol-copy h3{
+  margin-bottom:16px;font-family:var(--font-display);font-weight:700;
+  font-size:clamp(1.65rem,2.5vw,2.15rem);line-height:1.42;letter-spacing:.02em;color:#F4EFE6;
+}
+.sol-desc{max-width:540px;margin-bottom:24px;font-size:14.5px;line-height:1.88;color:#A7B8C7;text-wrap:pretty}
+.sol-points{border-top:1px solid rgba(236,230,220,.12)}
+.sol-points li{
+  display:flex;align-items:flex-start;gap:15px;padding:12px 0;
+  border-bottom:1px solid rgba(236,230,220,.09);
+}
+.sol-points li > span{flex:none;padding-top:2px;font:500 10px/1.6 var(--font-mono);letter-spacing:.1em;color:var(--copper-light)}
+.sol-points li div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.sol-points strong{font-size:14.5px;font-weight:600;letter-spacing:.04em;color:#EDE7DE}
+.sol-points em{font-style:normal;font-size:13px;line-height:1.7;color:#8FA3B5}
+.sol-result{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px;margin-top:24px}
+.sol-result strong{
+  font-family:var(--font-num);font-weight:500;font-size:38px;line-height:1;
+  letter-spacing:-.02em;color:var(--copper-light);white-space:nowrap;
+}
+.sol-result strong small{font-family:var(--font-sans);font-size:13px;font-weight:500;letter-spacing:.04em;margin-left:3px}
+.sol-result > span{font-size:12.5px;letter-spacing:.05em;color:#8FA3B5}
+
+.sol-diagram{
+  position:relative;padding:18px 20px 16px;border-radius:8px;
+  background:rgba(6,16,26,.55);border:1px solid rgba(236,230,220,.1);
+}
+.diagram-head{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:4px;
+  font:500 9.5px/1 var(--font-mono);letter-spacing:.15em;color:#70879B;text-transform:uppercase;
+}
+.diagram-head span:last-child{color:var(--copper-light)}
+.diagram-svg{width:100%;height:auto}
+.diagram-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.diagram-chips span{
+  padding:6px 10px;border:1px solid rgba(236,230,220,.13);border-radius:2px;
+  font-size:11px;line-height:1.2;letter-spacing:.05em;color:#AFC0CF;
+}
+.diagram-chips span:first-child{border-color:rgba(201,139,94,.42);color:var(--copper-light)}
+
+/* 客户墙 */
+.client-block{margin-bottom:74px}
+.client-wall{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1px solid rgba(11,27,43,.16);border-left:1px solid rgba(11,27,43,.12);
+}
+.client{
+  display:flex;align-items:center;gap:15px;min-height:96px;padding:20px 24px;
+  border-right:1px solid rgba(11,27,43,.12);border-bottom:1px solid rgba(11,27,43,.12);
+  background:rgba(255,255,255,.2);
+  transition:background-color .3s ease;
+}
+.client:hover{background:rgba(255,255,255,.62)}
+.client-mark{width:34px;height:34px;flex:none;color:#6E7C89;transition:color .3s ease,transform .4s var(--ease)}
+.client:hover .client-mark{color:var(--copper-ink);transform:translateY(-2px)}
+.client-name{
+  display:flex;flex-direction:column;gap:5px;min-width:0;
+  font-family:var(--font-display);font-size:16.5px;font-weight:600;line-height:1.25;
+  letter-spacing:.04em;color:var(--ink);white-space:nowrap;
+}
+.client-name small{font:500 9px/1 var(--font-mono);letter-spacing:.14em;color:var(--slate-light);white-space:nowrap}
+
+/* 核心能力 */
+.cap-block{margin-bottom:70px}
+.cap-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid rgba(11,27,43,.16)}
+.cap{
+  padding:26px 26px 6px 0;border-right:1px solid rgba(11,27,43,.1);
+}
+.cap + .cap{padding-left:26px}
+.cap:last-child{border-right:0;padding-right:0}
+.cap-icon{width:28px;height:28px;color:var(--copper-ink);margin-bottom:20px;transition:transform .4s var(--ease)}
+.cap:hover .cap-icon{transform:translateY(-3px)}
+.cap h3{
+  margin-bottom:10px;font-family:var(--font-display);font-size:20px;font-weight:700;
+  line-height:1.4;letter-spacing:.03em;color:var(--ink);
+}
+.cap p{font-size:13.5px;line-height:1.85;color:var(--slate)}
+
+/* 关于云桥 */
+.about{
+  display:grid;grid-template-columns:170px minmax(0,1fr) auto;align-items:center;gap:36px;
+  padding:42px 0 46px;border-top:1px solid rgba(11,27,43,.16);
+}
+.about-label{display:flex;flex-direction:column;gap:7px}
+.about-label span{font-family:var(--font-display);font-size:16px;font-weight:700;letter-spacing:.08em;color:var(--ink)}
+.about-label small{font:500 9px/1 var(--font-mono);letter-spacing:.16em;color:var(--slate-light)}
+.about-text{
+  max-width:780px;font-family:var(--font-display);font-size:clamp(1.15rem,1.75vw,1.5rem);
+  font-weight:500;line-height:1.72;letter-spacing:.02em;color:var(--ink-soft);
+  text-wrap:balance;
+}
+.about-link{
+  display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
+  font-size:13.5px;font-weight:600;letter-spacing:.06em;color:var(--copper-ink);
+  padding-bottom:3px;border-bottom:1px solid rgba(152,88,48,.4);
+  transition:color .25s ease,border-color .25s ease,gap .3s var(--ease);
+}
+.about-link:hover{color:var(--copper-deep);border-color:var(--copper-deep);gap:12px}
+.about-link svg{width:15px;height:15px}
+
+/* ============================================================
+   页脚
+   ============================================================ */
+.site-footer{
+  position:relative;overflow:hidden;color:var(--ivory);
+  background:
+    radial-gradient(720px 480px at 88% 0%,rgba(201,139,94,.16),transparent 62%),
+    linear-gradient(165deg,#0A1928 0%,#07121D 58%,#050E17 100%);
+  border-top:1px solid rgba(201,139,94,.28);
+}
+.footer-cta{
+  position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+  gap:60px;align-items:end;padding:96px 0 72px;border-bottom:1px solid rgba(236,230,220,.1);
+}
+.footer-cta .eyebrow{margin-bottom:22px;color:#A9BAC9}
+.footer-cta h2{
+  font-family:var(--font-display);font-weight:700;
+  font-size:clamp(2rem,4vw,3.6rem);line-height:1.3;letter-spacing:.015em;color:#F4EFE6;
+}
+.footer-cta h2 .accent{color:var(--copper-light)}
+.footer-side p{max-width:420px;margin-bottom:26px;font-size:15px;line-height:1.9;color:#A4B5C5;text-wrap:pretty}
+.footer-actions{display:flex;flex-wrap:wrap;gap:12px}
+.footer-main{
+  position:relative;z-index:2;display:grid;grid-template-columns:1.55fr 1fr 1fr 1fr;gap:44px;
+  padding:62px 0 52px;
+}
+.footer-brand .brand{margin-bottom:20px}
+.footer-brand p{max-width:330px;margin-bottom:22px;font-size:13.5px;line-height:1.85;color:#8FA3B5}
+.footer-contact{display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.6;color:#A4B5C5}
+.footer-contact a{transition:color .25s ease}
+.footer-contact a:hover{color:var(--copper-light)}
+.footer-contact span{color:#70879B}
+.footer-col h4{
+  margin-bottom:18px;font:600 10.5px/1 var(--font-mono);letter-spacing:.18em;
+  color:#8FA3B5;text-transform:uppercase;
+}
+.footer-col ul{display:flex;flex-direction:column;gap:11px}
+.footer-col a{font-size:13.5px;letter-spacing:.03em;color:#B4C3D1;transition:color .25s ease}
+.footer-col a:hover{color:var(--copper-light)}
+.footer-bottom{
+  position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  padding:22px 0 28px;border-top:1px solid rgba(236,230,220,.09);
+  font-size:12px;letter-spacing:.03em;color:#687F93;
+}
+.footer-bottom .legal{display:flex;flex-wrap:wrap;gap:8px 22px}
+.to-top{
+  display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.08em;color:#A4B5C5;
+  transition:color .25s ease;
+}
+.to-top:hover{color:var(--copper-light)}
+.to-top svg{width:14px;height:14px;transition:transform .3s var(--ease)}
+.to-top:hover svg{transform:translateY(-3px)}
+.footer-watermark{
+  position:absolute;left:50%;bottom:-.24em;z-index:0;transform:translateX(-50%);
+  font-family:var(--font-num);font-size:clamp(7rem,20vw,19rem);font-weight:700;line-height:1;
+  letter-spacing:.06em;white-space:nowrap;color:transparent;
+  -webkit-text-stroke:1px rgba(236,230,220,.055);pointer-events:none;user-select:none;
+}
+
+/* ============================================================
+   响应式
+   ============================================================ */
+@media (max-width:1180px){
+  .nav-phone{display:none}
+  .main-nav{gap:28px}
+  .hero-arcs-pos{right:-220px}
+  .section-head-row{grid-template-columns:minmax(0,1fr);gap:18px}
+  .section-head .lead{max-width:700px}
+}
+@media (max-width:1100px){
+  .hero-grid{gap:28px}
+  .hero-visual{min-height:520px}
+  .stack-layer{padding:15px 16px 15px 18px;gap:10px}
+  .layer-name{font-size:19px}
+  .layer-sub{font-size:11px}
+}
+@media (max-width:1024px){
+  :root{--gutter:32px}
+  .product-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+  .product-card{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:0}
+  .product-art{height:100%;min-height:290px;border-bottom:0;border-right:1px solid rgba(11,27,43,.1)}
+  .product-body{padding:28px 30px 24px}
+  .product-desc{max-width:640px}
+  .metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric{padding:26px 28px 22px 0}
+  .metric:nth-child(3){padding-left:0;border-left:0}
+  .metric:nth-child(3)::before{left:0}
+  .metric:nth-child(n+3){border-top:1px solid rgba(236,230,220,.11);margin-top:8px;padding-top:28px}
+  .metric:nth-child(n+3)::before{top:-1px}
+  .sol-slide{grid-template-columns:minmax(0,1fr);gap:32px;padding:38px 36px 36px}
+  .sol-diagram{max-width:620px}
+  .cap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cap{padding:24px 28px 24px 0;border-bottom:1px solid rgba(11,27,43,.1)}
+  .cap:nth-child(2n){border-right:0;padding-right:0}
+  .cap:nth-child(2n+1){padding-left:0}
+  .cap:nth-child(2){padding-left:28px}
+  .cap:nth-child(4){padding-left:28px}
+  .about{grid-template-columns:150px minmax(0,1fr);gap:24px 32px}
+  .about-link{grid-column:2;justify-self:start}
+  .footer-main{grid-template-columns:1.4fr 1fr 1fr;gap:36px}
+  .footer-brand{grid-column:1 / -1}
+  .footer-brand p{max-width:560px}
+}
+@media (max-width:980px){
+  :root{--header-h:68px}
+  .main-nav{display:none}
+  .menu-toggle{display:block}
+  .nav-actions{gap:12px}
+  .hero{padding-top:calc(68px + 56px)}
+  .section{padding:92px 0}
+  .section-head{margin-bottom:42px}
+  .footer-cta{grid-template-columns:minmax(0,1fr);gap:28px;padding:78px 0 58px}
+}
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:30px;padding-bottom:44px}
+  .hero-copy{max-width:720px}
+  .hero-visual{min-height:0;padding:8px 0 4px}
+  .stack-shell{width:min(100%,500px)}
+  .hero-arcs-pos{right:50%;top:68%;width:760px;height:760px;transform:translate(50%,-50%);opacity:.55}
+}
+@media (max-width:720px){
+  .nav-actions .btn{display:none}
+  .hero{padding-top:calc(68px + 44px)}
+  .hero-title{font-size:clamp(2.6rem,11.4vw,4rem);margin-bottom:22px}
+  .hero-lead{font-size:15.5px;margin-bottom:30px}
+  .hero-actions{margin-bottom:28px}
+  .hero-actions .btn{height:48px;padding:0 20px;font-size:14px}
+  .hero-sectors{gap:14px;flex-wrap:wrap;padding:16px 0 20px}
+  .hero-sectors .sectors-label{padding-right:0;border-right:0;width:100%}
+  .hero-sectors ul{gap:8px 20px;font-size:12px}
+  .hero-sectors li{gap:7px}
+  .hero-sectors li::before{width:10px}
+  .stack-topline{font-size:9px;letter-spacing:.1em;margin-bottom:18px;padding-bottom:14px}
+  .stack-layer{padding:14px 15px 14px 17px;gap:10px}
+  .stack-layer:nth-child(1){width:82%}
+  .stack-layer:nth-child(2){width:89%}
+  .stack-layer:nth-child(3){width:95%}
+  .stack-layer:nth-child(4){width:100%}
+  .layer-name{font-size:18px}
+  .layer-sub{font-size:10.5px;white-space:normal}
+  .stack-foot{margin-top:18px;padding-top:14px;font-size:9px;letter-spacing:.08em}
+  .hero-arcs-pos{width:560px;height:560px;top:72%}
+  .product-card{display:flex;min-height:0}
+  .product-art{height:182px;min-height:0;border-right:0;border-bottom:1px solid rgba(11,27,43,.1)}
+  .product-body{padding:22px 22px 20px}
+  .product-title .p-name{font-size:24px}
+  .client-wall{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .client{padding:18px 16px;gap:12px;min-height:88px}
+  .client-name{font-size:15px;white-space:normal}
+  .client-name small{white-space:normal}
+  .client-mark{width:30px;height:30px}
+  .sol-slide{padding:28px 22px 26px;gap:26px}
+  .sol-br{display:none}
+  .sol-copy h3{font-size:clamp(1.45rem,5.8vw,1.85rem)}
+  .sol-diagram{padding:14px 14px 13px}
+  .diagram-chips span{font-size:10.5px;padding:5px 8px}
+  .footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px;padding:48px 0 42px}
+  .footer-brand{grid-column:1 / -1}
+  .footer-col:last-child{grid-column:1 / -1}
+  .footer-col:last-child ul{flex-direction:row;flex-wrap:wrap;gap:10px 22px}
+  .footer-watermark{font-size:7.5rem;bottom:-.16em}
+}
+@media (max-width:560px){
+  :root{--gutter:22px}
+  .brand-mark{width:34px;height:34px}
+  .brand-text strong{font-size:18px}
+  .brand-text small{font-size:8px}
+  .kicker-extra{display:none}
+  .lead-br{display:none}
+  .site-header.is-scrolled .brand-mark{width:30px;height:30px}
+  .hero-title{font-size:clamp(2.5rem,11.6vw,3.4rem)}
+  .eyebrow{font-size:11.5px;letter-spacing:.14em;gap:11px;margin-bottom:20px}
+  .eyebrow::before{width:24px}
+  .hero-trust{gap:8px 16px;font-size:12px}
+  .metric{padding:22px 14px 20px 0}
+  .metric + .metric{padding-left:16px}
+  .metric + .metric::before{left:16px}
+  .metric:nth-child(3){padding-left:0}
+  .metric:nth-child(4){padding-left:16px}
+  .metric:nth-child(4)::before{left:16px}
+  .metric-top{margin-bottom:16px}
+  .metric-en{display:none}
+  .metric-value{font-size:clamp(2.55rem,12.2vw,3.3rem);margin-bottom:16px}
+  .metric h3{font-size:17px}
+  .metric p{font-size:12.5px;line-height:1.7}
+  .metric-note{margin-top:34px}
+  .sol-points li{gap:12px;padding:11px 0}
+  .sol-points li div{flex-direction:column;gap:2px}
+  .sol-result strong{font-size:34px}
+  .client-wall{grid-template-columns:minmax(0,1fr)}
+  .client{padding:16px 18px;min-height:78px}
+  .client-name{font-size:16px}
+  .cap-grid{grid-template-columns:minmax(0,1fr)}
+  .cap,
+  .cap + .cap,
+  .cap:nth-child(2),
+  .cap:nth-child(4){padding:22px 0 22px 0;border-right:0;border-bottom:1px solid rgba(11,27,43,.1)}
+  .cap:last-child{border-bottom:0;padding-bottom:0}
+  .cap h3{font-size:19px}
+  .about{grid-template-columns:minmax(0,1fr);gap:16px;padding:32px 0 36px}
+  .about-link{grid-column:1}
+  .about-text{font-size:1.06rem;line-height:1.78}
+  .footer-main{grid-template-columns:minmax(0,1fr);gap:28px}
+  .footer-col:last-child{grid-column:auto}
+  .footer-col ul{flex-direction:row;flex-wrap:wrap;gap:10px 20px}
+  .footer-col:last-child ul{flex-direction:row}
+  .footer-bottom{flex-direction:column;align-items:flex-start;gap:12px;padding-bottom:24px}
+  .footer-actions{flex-direction:column;align-items:stretch}
+  .footer-actions .btn{width:100%}
+  .mobile-nav a{font-size:23px}
+}
+@media (max-width:380px){
+  .sol-copy h3{font-size:1.28rem}
+  .stack-layer:nth-child(1){width:86%}
+  .stack-layer:nth-child(2){width:92%}
+  .stack-layer:nth-child(3){width:96%}
+  .layer-glyph{display:none}
+  .hero-title{font-size:2.32rem;letter-spacing:.01em}
+  .char-mask{padding-left:.04em;padding-right:.04em;margin-left:-.04em;margin-right:-.04em}
+  .metric-value{font-size:2.35rem}
+  .stack-topline .live span{display:none}
+}
+
+/* 减少动态效果偏好 / 脚本不可用降级 */
+.no-motion [data-reveal],
+.no-motion [data-hero-fade],
+.no-motion .hero-title .char,
+.no-motion [data-stack-layer],
+.no-motion .stack-topline,
+.no-motion .stack-foot,
+.no-motion .hero-arcs{opacity:1 !important;transform:none !important}
+.no-motion .metric::before{transform:scaleX(1)}
+.no-motion .orbit-spin{animation:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+  .js [data-reveal],
+  .js [data-hero-fade],
+  .js .hero-title .char,
+  .js [data-stack-layer],
+  .js .stack-topline,
+  .js .stack-foot,
+  .js .hero-arcs{opacity:1 !important;transform:none !important}
+  .metric::before{transform:scaleX(1)}
+  .orbit-spin{animation:none}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<!-- ==================== 顶部导航 ==================== -->
+<header class="site-header" id="siteHeader">
+  <div class="container nav-bar">
+    <a class="brand" href="#top" aria-label="云桥科技 首页">
+      <svg class="brand-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="42" height="42" rx="10" stroke="currentColor" stroke-opacity=".28"/>
+        <path d="M9 29.5c5.5-11 20.5-11 26 0" stroke="#C98B5E" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M9 29.5h26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M15.5 29.5v-4.8M22 29.5v-7.8M28.5 29.5v-4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+        <circle cx="22" cy="10.5" r="2" fill="#C98B5E"/>
+      </svg>
+      <span class="brand-text">
+        <strong>云桥科技</strong>
+        <small>YUNQIAO TECHNOLOGY</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="主导航">
+      <a href="#products">核心产品</a>
+      <a href="#solutions">解决方案</a>
+      <a href="#clients">客户实践</a>
+      <a href="#about">关于云桥</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="nav-phone" href="tel:4008562026">400-856-2026</a>
+      <a class="btn btn-primary btn-sm" href="#contact">
+        预约演示
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h11M10 4.5L14.5 9 10 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <nav class="mobile-nav" aria-label="移动端导航">
+      <a href="#products"><span>01</span>核心产品</a>
+      <a href="#solutions"><span>02</span>解决方案</a>
+      <a href="#clients"><span>03</span>客户实践</a>
+      <a href="#about"><span>04</span>关于云桥</a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a class="btn btn-primary" href="#contact">
+        预约方案沟通
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h11M10 4.5L14.5 9 10 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <div class="mobile-contact">
+        <a href="tel:4008562026">400-856-2026</a>
+        <a href="mailto:contact@yunqiao.tech">contact@yunqiao.tech</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-arcs-pos">
+    <svg class="hero-arcs" viewBox="0 0 900 900" fill="none">
+      <g class="orbit-spin">
+        <circle cx="450" cy="450" r="392" stroke="rgba(236,230,220,.1)" stroke-width="1" stroke-dasharray="1 9"/>
+      </g>
+      <circle cx="450" cy="450" r="326" stroke="rgba(236,230,220,.07)" stroke-width="1"/>
+      <path d="M128 520A340 340 0 0 1 708 238" stroke="rgba(201,139,94,.44)" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M162 592A370 370 0 0 1 772 322" stroke="rgba(201,139,94,.16)" stroke-width="1"/>
+      <path d="M450 58v784M58 450h784" stroke="rgba(236,230,220,.045)" stroke-width="1"/>
+      <circle cx="708" cy="238" r="5" fill="#D59B6D"/>
+      <circle cx="708" cy="238" r="14" stroke="rgba(213,155,109,.35)" stroke-width="1"/>
+      <circle cx="128" cy="520" r="3" fill="rgba(236,230,220,.45)"/>
+      <circle cx="642" cy="742" r="3.5" fill="rgba(213,155,109,.6)"/>
+      <circle cx="280" cy="170" r="2.5" fill="rgba(236,230,220,.35)"/>
+      <path d="M450 104v18M450 778v18M104 450h18M778 450h18" stroke="rgba(236,230,220,.25)" stroke-width="1"/>
+    </svg>
+    </div>
+  </div>
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow" data-hero-fade>基础软件底座 · 政企数字化</p>
+      <h1 class="hero-title" aria-label="筑牢自主底座，让政企数字化行稳致远">
+        <span class="line" aria-hidden="true"><span class="char-mask"><span class="char">筑</span></span><span class="char-mask"><span class="char">牢</span></span><span class="char-mask"><span class="char">自</span></span><span class="char-mask"><span class="char">主</span></span><span class="char-mask"><span class="char">底</span></span><span class="char-mask"><span class="char">座</span></span></span>
+        <span class="line" aria-hidden="true"><span class="char-mask"><span class="char">让</span></span><span class="char-mask"><span class="char">政</span></span><span class="char-mask"><span class="char">企</span></span><span class="char-mask"><span class="char">数</span></span><span class="char-mask"><span class="char">字</span></span><span class="char-mask"><span class="char">化</span></span></span>
+        <span class="line" aria-hidden="true"><span class="char-mask"><span class="char accent">行</span></span><span class="char-mask"><span class="char accent">稳</span></span><span class="char-mask"><span class="char accent">致</span></span><span class="char-mask"><span class="char accent">远</span></span></span>
+      </h1>
+      <p class="hero-lead" data-hero-fade>云桥科技以自主可控的云原生基础软件为底座，打通数据、流程与智能，让政务运行更高效、产业协同更顺畅、关键业务更稳健。</p>
+      <div class="hero-actions" data-hero-fade>
+        <a class="btn btn-primary" href="#contact">
+          预约产品演示
+          <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h11M10 4.5L14.5 9 10 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#products">
+          查看核心产品
+          <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 3v11M4.5 10L9 14.5 13.5 10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <ul class="hero-trust" data-hero-fade>
+        <li>全栈信创适配</li>
+        <li>等保三级内建</li>
+        <li>7×24 原厂服务</li>
+      </ul>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="stack-shell">
+        <div class="stack-topline">
+          <span>YQ / DIGITAL BASE STACK</span>
+          <span class="live"><i></i>运行中</span>
+        </div>
+        <div class="stack-layers">
+          <div class="stack-layer" style="--w:72%" data-stack-layer>
+            <div class="layer-main">
+              <span class="layer-idx">L4 / APPLICATION</span>
+              <span class="layer-name">智能应用</span>
+              <span class="layer-sub">政务问答 · 流程自动化 · 城市体征</span>
+            </div>
+            <div class="layer-glyph"><i></i><i></i><i class="on"></i><i class="on"></i></div>
+          </div>
+          <div class="stack-layer" style="--w:82%" data-stack-layer>
+            <div class="layer-main">
+              <span class="layer-idx">L3 / DATA</span>
+              <span class="layer-name">数据要素</span>
+              <span class="layer-sub">汇聚治理 · 隐私计算 · 资产运营</span>
+            </div>
+            <div class="layer-glyph"><i></i><i class="on"></i><i class="on"></i><i></i></div>
+          </div>
+          <div class="stack-layer is-core" style="--w:92%" data-stack-layer>
+            <div class="layer-main">
+              <span class="layer-idx">L2 / CLOUD NATIVE</span>
+              <span class="layer-name">云原生底座</span>
+              <span class="layer-sub">容器调度 · 分布式数据库 · 中间件</span>
+            </div>
+            <div class="layer-glyph"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          </div>
+          <div class="stack-layer" style="--w:100%" data-stack-layer>
+            <div class="layer-main">
+              <span class="layer-idx">L1 / INFRASTRUCTURE</span>
+              <span class="layer-name">信创资源</span>
+              <span class="layer-sub">芯片 · 整机 · 操作系统 · 安全</span>
+            </div>
+            <div class="layer-glyph"><i class="on"></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="stack-foot">
+          <span><b>全栈信创</b> 适配</span>
+          <span><b>等保三级</b> 内建</span>
+          <span><b>同城双活</b> 容灾</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container hero-sectors">
+    <span class="sectors-label">服务领域 / SECTORS</span>
+    <ul>
+      <li>数字政府</li>
+      <li>能源电力</li>
+      <li>交通运输</li>
+      <li>金融与国企</li>
+      <li>公共事业</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== 01 核心产品 ==================== -->
+<section class="products section" id="products">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <p class="section-kicker"><span>01</span> 核心产品 / PRODUCTS</p>
+      <div class="section-head-row">
+        <h2>一套自主底座，<br>三层数智引擎</h2>
+        <p class="lead">从底层资源到上层智能体，云桥科技把复杂留在底座，<br class="lead-br">把稳定与效率交给业务。三款产品可独立部署，也可组合成完整基座。</p>
+      </div>
+    </header>
+
+    <div class="product-grid" id="productGrid">
+      <!-- 产品 01 -->
+      <article class="product-card" data-reveal data-layout>
+        <div class="product-art art-base" aria-hidden="true">
+          <span class="art-index">01</span>
+          <span class="art-code">YQ / ROCK</span>
+          <div class="iso-scene">
+            <div class="iso-stage">
+              <span class="iso-plate p1"></span>
+              <span class="iso-plate p2"></span>
+              <span class="iso-plate p3"></span>
+              <span class="iso-plate p4"></span>
+              <span class="iso-pin"></span>
+            </div>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span class="product-no">01 / 基础软件</span><span>BASE</span></div>
+          <h3 class="product-title"><span class="p-name">云桥·磐石</span><span class="p-sub">基础软件底座</span></h3>
+          <p class="product-desc">以容器云、分布式数据库与应用中间件为核心，屏蔽异构算力差异，支撑核心系统平滑迁移、弹性扩展与统一运维。</p>
+          <ul class="tag-list">
+            <li>多云调度</li><li>分布式数据库</li><li>全栈信创</li>
+          </ul>
+          <div class="product-detail" id="detail-rock" hidden>
+            <ul class="detail-list">
+              <li><span>01</span>多云容器调度与秒级弹性伸缩</li>
+              <li><span>02</span>分布式数据库，支持同城双活与异地容灾</li>
+              <li><span>03</span>服务网格与 API 网关，统一治理东西向流量</li>
+              <li><span>04</span>芯片、整机、操作系统到中间件的全栈信创适配</li>
+            </ul>
+          </div>
+          <button class="card-toggle" type="button" aria-expanded="false" aria-controls="detail-rock">
+            <span class="toggle-text">展开能力清单</span>
+            <span class="toggle-icon" aria-hidden="true"><i></i><i></i></span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 产品 02 -->
+      <article class="product-card" data-reveal data-delay="0.09" data-layout>
+        <div class="product-art art-data" aria-hidden="true">
+          <span class="art-index">02</span>
+          <span class="art-code">YQ / HUB</span>
+          <svg class="orbit-art" viewBox="0 0 320 200" fill="none">
+            <circle cx="160" cy="100" r="76" stroke="rgba(236,230,220,.12)"/>
+            <circle cx="160" cy="100" r="47" stroke="rgba(236,230,220,.18)" stroke-dasharray="2 5"/>
+            <ellipse cx="160" cy="100" rx="122" ry="42" transform="rotate(-24 160 100)" stroke="rgba(201,139,94,.55)" stroke-width="1.2"/>
+            <ellipse cx="160" cy="100" rx="122" ry="42" transform="rotate(36 160 100)" stroke="rgba(236,230,220,.14)"/>
+            <g stroke="rgba(236,230,220,.24)">
+              <path d="M160 100L96 70M160 100l70-38M160 100l-28 68M160 100l60 44"/>
+            </g>
+            <circle cx="96" cy="70" r="5" fill="#0C1D2E" stroke="rgba(224,176,138,.9)" stroke-width="1.6"/>
+            <circle cx="230" cy="62" r="4" class="node" fill="#0C1D2E" stroke="rgba(236,230,220,.65)" stroke-width="1.4"/>
+            <circle cx="132" cy="168" r="4" class="node" fill="#0C1D2E" stroke="rgba(236,230,220,.65)" stroke-width="1.4"/>
+            <circle cx="220" cy="144" r="6" fill="#C98B5E"/>
+            <circle cx="220" cy="144" r="13" stroke="rgba(201,139,94,.35)"/>
+            <circle cx="160" cy="100" r="35" stroke="rgba(213,155,109,.28)" stroke-dasharray="1 4"/>
+            <circle cx="160" cy="100" r="22" fill="rgba(201,139,94,.18)" stroke="rgba(224,176,138,.9)" stroke-width="1.5"/>
+            <circle cx="160" cy="100" r="6" class="node-core" fill="#E0B08A"/>
+            <circle cx="160" cy="24" r="2.5" fill="rgba(236,230,220,.45)"/>
+            <circle cx="292" cy="132" r="2.5" fill="rgba(201,139,94,.7)"/>
+            <circle cx="48" cy="128" r="2" fill="rgba(236,230,220,.35)"/>
+          </svg>
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span class="product-no">02 / 数据要素</span><span>DATA</span></div>
+          <h3 class="product-title"><span class="p-name">云桥·中枢</span><span class="p-sub">数据要素平台</span></h3>
+          <p class="product-desc">打通数据汇聚、治理、流通与运营全链路，以统一目录和隐私计算释放数据价值，让数据可用、可信、可管。</p>
+          <ul class="tag-list">
+            <li>数据治理</li><li>隐私计算</li><li>资产运营</li>
+          </ul>
+          <div class="product-detail" id="detail-hub" hidden>
+            <ul class="detail-list">
+              <li><span>01</span>多源异构数据接入与实时汇聚</li>
+              <li><span>02</span>统一数据目录、标准与质量治理</li>
+              <li><span>03</span>隐私计算与数据可信流通</li>
+              <li><span>04</span>数据资产盘点、定价与价值评估</li>
+            </ul>
+          </div>
+          <button class="card-toggle" type="button" aria-expanded="false" aria-controls="detail-hub">
+            <span class="toggle-text">展开能力清单</span>
+            <span class="toggle-icon" aria-hidden="true"><i></i><i></i></span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 产品 03 -->
+      <article class="product-card" data-reveal data-delay="0.18" data-layout>
+        <div class="product-art art-agent" aria-hidden="true">
+          <span class="art-index">03</span>
+          <span class="art-code">YQ / AGENT</span>
+          <div class="mosaic-wrap">
+            <div class="mosaic">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i class="m"></i><i></i><i></i>
+              <i></i><i></i><i class="m"></i><i></i><i class="c"></i><i class="c"></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i><i class="c"></i><i class="c"></i><i class="m"></i><i></i><i></i>
+              <i></i><i class="m"></i><i></i><i></i><i></i><i class="m"></i><i></i><i></i><i></i>
+              <i></i><i></i><i></i><i class="m"></i><i></i><i></i><i></i><i class="m"></i><i></i>
+            </div>
+          </div>
+        </div>
+        <div class="product-body">
+          <div class="product-meta"><span class="product-no">03 / 政企智能</span><span>AGENT</span></div>
+          <h3 class="product-title"><span class="p-name">云桥·智治</span><span class="p-sub">政企智能体平台</span></h3>
+          <p class="product-desc">把大模型能力嵌入政务与集团业务流程，以知识库、智能体编排与安全护栏，让 AI 在真实业务中稳定交付结果。</p>
+          <ul class="tag-list">
+            <li>知识中枢</li><li>智能体编排</li><li>安全护栏</li>
+          </ul>
+          <div class="product-detail" id="detail-agent" hidden>
+            <ul class="detail-list">
+              <li><span>01</span>政务与行业知识库构建及持续运营</li>
+              <li><span>02</span>多智能体流程编排与业务工具调用</li>
+              <li><span>03</span>材料预审、工单分派等场景模板</li>
+              <li><span>04</span>内容安全、权限控制与全链路审计</li>
+            </ul>
+          </div>
+          <button class="card-toggle" type="button" aria-expanded="false" aria-controls="detail-agent">
+            <span class="toggle-text">展开能力清单</span>
+            <span class="toggle-icon" aria-hidden="true"><i></i><i></i></span>
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 02 数据指标 ==================== -->
+<section class="metrics" id="metrics">
+  <svg class="metrics-arc" viewBox="0 0 760 760" fill="none" aria-hidden="true">
+    <circle cx="380" cy="380" r="330" stroke="rgba(236,230,220,.06)"/>
+    <circle cx="380" cy="380" r="270" stroke="rgba(236,230,220,.05)" stroke-dasharray="1 8"/>
+    <path d="M92 472A310 310 0 0 1 620 196" stroke="rgba(201,139,94,.28)" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M138 544A350 350 0 0 1 684 288" stroke="rgba(201,139,94,.12)" stroke-width="1"/>
+    <circle cx="620" cy="196" r="4" fill="rgba(213,155,109,.8)"/>
+  </svg>
+  <div class="container">
+    <header class="section-head light" data-reveal>
+      <p class="section-kicker light"><span>02</span> 数据指标 / METRICS</p>
+      <div class="section-head-row">
+        <h2>以长期交付，<br>回应每一份信任</h2>
+        <p class="lead">从省级政务云到大型集团核心系统，<br class="lead-br">数字记录的不是规模，而是每一次稳定运行与如期上线。</p>
+      </div>
+    </header>
+
+    <div class="metric-grid" id="metricGrid">
+      <article class="metric" data-reveal>
+        <div class="metric-top"><span class="metric-idx">01</span><span class="metric-en">Clients</span></div>
+        <div class="metric-value" data-value="120" data-suffix="+" aria-label="120 家以上政企客户">
+          <span class="metric-fallback" aria-hidden="true">120<span class="num-suffix">+</span></span>
+        </div>
+        <h3>政企客户</h3>
+        <p>覆盖政务、能源、交通、金融等关键行业，服务延伸至地市与区县。</p>
+      </article>
+      <article class="metric" data-reveal data-delay="0.08">
+        <div class="metric-top"><span class="metric-idx">02</span><span class="metric-en">Regions</span></div>
+        <div class="metric-value" data-value="28" aria-label="业务覆盖 28 个省级行政区">
+          <span class="metric-fallback" aria-hidden="true">28</span>
+        </div>
+        <h3>省级行政区</h3>
+        <p>业务覆盖 28 个省级行政区，具备跨区域协同交付与本地化服务能力。</p>
+      </article>
+      <article class="metric" data-reveal data-delay="0.16">
+        <div class="metric-top"><span class="metric-idx">03</span><span class="metric-en">Availability</span></div>
+        <div class="metric-value" data-value="99.99" data-suffix="%" aria-label="99.99% 核心系统可用性">
+          <span class="metric-fallback" aria-hidden="true">99.99<span class="num-suffix">%</span></span>
+        </div>
+        <h3>核心系统可用性</h3>
+        <p>以同城双活、异地多活与全链路可观测，保障关键业务连续运行。</p>
+      </article>
+      <article class="metric" data-reveal data-delay="0.24">
+        <div class="metric-top"><span class="metric-idx">04</span><span class="metric-en">Adaptation</span></div>
+        <div class="metric-value" data-value="200" data-suffix="+" aria-label="200 项以上信创适配">
+          <span class="metric-fallback" aria-hidden="true">200<span class="num-suffix">+</span></span>
+        </div>
+        <h3>信创适配项</h3>
+        <p>完成芯片、整机、操作系统、数据库到中间件的兼容认证，迁移有据可依。</p>
+      </article>
+    </div>
+    <p class="metric-note">数据统计截至 2025 财年，口径包含云桥科技独立交付及联合交付项目。</p>
+  </div>
+</section>
+
+<!-- ==================== 03 客户与能力 ==================== -->
+<section class="clients section" id="clients">
+  <div class="container">
+    <header class="section-head" id="solutions" data-reveal>
+      <p class="section-kicker"><span>03</span> 客户与能力 / CLIENTS<span class="kicker-extra"> &amp; CAPABILITIES</span></p>
+      <div class="section-head-row">
+        <h2>被关键业务选择，<br>也被长期信任</h2>
+        <p class="lead">从省级政务云到大型集团核心系统，云桥科技与客户共同面对<br class="lead-br">真实、复杂、不能停机的业务现场，并把经验沉淀为可复用的能力。</p>
+      </div>
+    </header>
+
+    <!-- 典型场景 -->
+    <div class="solutions" data-reveal>
+      <div class="block-bar">
+        <p class="block-title">典型场景 / 数字政府</p>
+        <p class="block-note">数字政府 · 能源电力 · 交通运输 · 金融与国企</p>
+      </div>
+
+      <div class="sol-panel" id="solPanel">
+        <div class="sol-slide">
+          <div class="sol-copy">
+            <p class="sol-kicker">Scenario 01 / 数字政府</p>
+            <h3>让政务服务，<br>从“能办”走向“好办”</h3>
+            <p class="sol-desc">以统一底座打通部门壁垒，把高频事项、城市体征与基层报表装进同一套系统，<br class="sol-br">让数据多跑路、群众少跑腿。</p>
+            <ul class="sol-points">
+              <li><span>01</span><div><strong>一网通办</strong><em>统一身份、电子证照与事项中枢</em></div></li>
+              <li><span>02</span><div><strong>城市运行</strong><em>跨部门指标实时汇聚与预警</em></div></li>
+              <li><span>03</span><div><strong>基层减负</strong><em>报表自动生成、材料智能预审</em></div></li>
+            </ul>
+            <div class="sol-result"><strong>48<small>小时</small></strong><span>新事项平均上线周期</span></div>
+          </div>
+          <div class="sol-diagram" aria-hidden="true">
+            <div class="diagram-head"><span>Ref. Architecture</span><span>01 / 04</span></div>
+            <svg class="diagram-svg" viewBox="0 0 420 300" fill="none">
+              <path d="M56 250h308" stroke="rgba(236,230,220,.28)"/>
+              <rect x="94" y="126" width="58" height="124" rx="4" stroke="rgba(236,230,220,.42)"/>
+              <rect x="181" y="92" width="58" height="158" rx="4" fill="rgba(201,139,94,.1)" stroke="rgba(224,176,138,.75)" stroke-width="1.4"/>
+              <rect x="268" y="148" width="58" height="102" rx="4" stroke="rgba(236,230,220,.42)"/>
+              <path d="M58 108c46-58 258-58 304 0" stroke="rgba(213,155,110,.78)" stroke-width="1.8" stroke-linecap="round"/>
+              <g stroke="rgba(213,155,110,.42)">
+                <path d="M108 104v22M154 86v40M210 78v48M266 86v40M312 104v22"/>
+              </g>
+              <g fill="#D59B6D">
+                <circle cx="108" cy="104" r="3"/><circle cx="154" cy="86" r="3"/><circle cx="210" cy="78" r="3.5"/><circle cx="266" cy="86" r="3"/><circle cx="312" cy="104" r="3"/>
+              </g>
+              <g stroke="rgba(236,230,220,.3)">
+                <path d="M108 152h30M108 172h30M108 192h30M108 212h30M282 176h30M282 196h30M282 216h30"/>
+              </g>
+              <circle cx="210" cy="170" r="14" fill="rgba(201,139,94,.16)" stroke="rgba(224,176,138,.7)"/>
+              <circle cx="210" cy="170" r="4" fill="#E0B08A"/>
+              <path d="M210 156v-14M196 170h-16M224 170h16M210 184v12" stroke="rgba(224,176,138,.55)"/>
+              <g stroke="rgba(236,230,220,.16)">
+                <path d="M48 60h42M330 60h42M48 236h42M330 236h42"/>
+              </g>
+            </svg>
+            <div class="diagram-chips"><span>统一身份</span><span>电子证照</span><span>事项中枢</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 客户墙 -->
+    <div class="client-block" data-reveal>
+      <div class="block-bar">
+        <p class="block-title">部分服务客户</p>
+        <p class="block-note">覆盖 28 个省级行政区 · 120+ 政企客户</p>
+      </div>
+      <ul class="client-wall">
+        <li class="client">
+          <span class="client-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><rect x="4" y="4" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="20" y="4" width="12" height="12" rx="2" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="20" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/><rect x="20" y="20" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.8"/></svg></span>
+          <span class="client-name">江城市大数据局<small>JIANGCHENG BIG DATA</small></span>
+        </li>
+        <li class="client">
+          <span class="client-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M18 3l12.1 7v16L18 33 5.9 26V10z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M20 10.5l-6 8.5h5l-2 7 7-9.5h-5z" fill="currentColor"/></svg></span>
+          <span class="client-name">临港能源集团<small>LINGANG ENERGY</small></span>
+        </li>
+        <li class="client">
+          <span class="client-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M4 25c4-10 24-10 28 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 25h28" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11 25v-5M18 25v-8M25 25v-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          <span class="client-name">华川交通集团<small>HUACHUAN TRANSIT</small></span>
+        </li>
+        <li class="client">
+          <span class="client-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18" r="2" fill="currentColor"/></svg></span>
+          <span class="client-name">北辰银行<small>BEICHEN BANK</small></span>
+        </li>
+        <li class="client">
+          <span class="client-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="1.8"/><path d="M8 15c3-3 6-3 9 0s6 3 10 0M8 20c3-3 6-3 9 0s6 3 10 0M10 25c2.5-2.5 5-2.5 7.5 0s5 2.5 8 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          <span class="client-name">云岭水务集团<small>YUNLING WATER</small></span>
+        </li>
+        <li class="client">
+          <span class="client-mark" aria-hidden="true"><svg viewBox="0 0 36 36" fill="none"><path d="M18 4l14 8-14 8L4 12z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 18l14 8 14-8M4 24l14 8 14-8" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" opacity=".55"/></svg></span>
+          <span class="client-name">中原产投集团<small>ZHONGYUAN CAPITAL</small></span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- 核心能力 -->
+    <div class="cap-block" data-reveal>
+      <div class="block-bar">
+        <p class="block-title">核心能力</p>
+        <p class="block-note">从底座到运营的完整交付能力</p>
+      </div>
+      <div class="cap-grid">
+        <article class="cap">
+          <svg class="cap-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 3.5l11 5.8-11 5.8-11-5.8z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 14.5l11 5.8 11-5.8M3 19.5l11 5.8 11-5.8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <h3>全栈信创适配</h3>
+          <p>从芯片到中间件完成 200+ 项兼容认证，核心系统迁移过程可控、结果可验。</p>
+        </article>
+        <article class="cap">
+          <svg class="cap-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 3l9 3.6v6.2c0 4.8-3.6 8.2-9 10.2-5.4-2-9-5.4-9-10.2V6.6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.6 13.8l3.1 3.1 5.8-6.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>安全合规内建</h3>
+          <p>等保三级、密评与数据分类分级要求内建于架构，而不是在上线前被动补齐。</p>
+        </article>
+        <article class="cap">
+          <svg class="cap-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M2.5 15h5.2l3.1-8 4.6 15 3.5-9h6.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>高可用工程能力</h3>
+          <p>支持同城双活、异地多活与千万级并发，关键业务连续运行、故障可快速隔离。</p>
+        </article>
+        <article class="cap">
+          <svg class="cap-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M5 16v-2a9 9 0 0118 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="3" y="14" width="4.5" height="7.5" rx="2" stroke="currentColor" stroke-width="1.5"/><rect x="20.5" y="14" width="4.5" height="7.5" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M22.7 21.5V23a3.5 3.5 0 01-3.5 3.5h-3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <h3>本地化持续服务</h3>
+          <p>7×24 小时原厂响应，覆盖规划、建设、迁移与运营全生命周期，不转包、不缺位。</p>
+        </article>
+      </div>
+    </div>
+
+    <!-- 关于云桥 -->
+    <div class="about" id="about" data-reveal>
+      <div class="about-label">
+        <span>关于云桥</span>
+        <small>ABOUT YUNQIAO</small>
+      </div>
+      <p class="about-text">云桥科技成立于 2014 年，专注基础软件底座与政企数字化。我们相信，可靠的技术是把复杂留在底座，把简单交给业务。</p>
+      <a class="about-link" href="#contact">
+        与我们聊聊
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h11M10 4.5L14.5 9 10 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ==================== 页脚 ==================== -->
+<footer class="site-footer" id="contact">
+  <div class="container">
+    <div class="footer-cta" data-reveal>
+      <div>
+        <p class="eyebrow">下一步 · 从真实场景开始</p>
+        <h2>把一个真实场景，<br><span class="accent">交给云桥验证。</span></h2>
+      </div>
+      <div class="footer-side">
+        <p>告诉我们你的业务目标与现状，我们将在 1 个工作日内提供架构建议、产品演示与 POC 环境支持。</p>
+        <div class="footer-actions">
+          <a class="btn btn-primary" href="mailto:contact@yunqiao.tech?subject=%E9%A2%84%E7%BA%A6%E4%BA%91%E6%A1%A5%E7%A7%91%E6%8A%80%E6%96%B9%E6%A1%88%E6%B2%9F%E9%80%9A">
+            预约方案沟通
+            <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h11M10 4.5L14.5 9 10 13.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="tel:4008562026">400-856-2026</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="云桥科技 返回顶部">
+          <svg class="brand-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="42" height="42" rx="10" stroke="currentColor" stroke-opacity=".28"/>
+            <path d="M9 29.5c5.5-11 20.5-11 26 0" stroke="#C98B5E" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M9 29.5h26" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M15.5 29.5v-4.8M22 29.5v-7.8M28.5 29.5v-4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+            <circle cx="22" cy="10.5" r="2" fill="#C98B5E"/>
+          </svg>
+          <span class="brand-text">
+            <strong>云桥科技</strong>
+            <small>YUNQIAO TECHNOLOGY</small>
+          </span>
+        </a>
+        <p>基础软件底座与政企数字化服务商。以自主可控的技术底座，连接数据、业务与智能。</p>
+        <div class="footer-contact">
+          <a href="mailto:contact@yunqiao.tech">contact@yunqiao.tech</a>
+          <a href="tel:4008562026">400-856-2026（工作日 9:00–18:00）</a>
+          <span>北京市海淀区中关村软件园 · 云桥大厦 12 层</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>产品与方案</h4>
+        <ul>
+          <li><a href="#products">基础软件底座</a></li>
+          <li><a href="#products">数据要素平台</a></li>
+          <li><a href="#products">政企智能体平台</a></li>
+          <li><a href="#solutions">行业解决方案</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>服务与支持</h4>
+        <ul>
+          <li><a href="#clients">信创迁移适配</a></li>
+          <li><a href="#clients">安全合规咨询</a></li>
+          <li><a href="#clients">实施与交付</a></li>
+          <li><a href="#clients">运维与运营</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>关于云桥</h4>
+        <ul>
+          <li><a href="#about">公司简介</a></li>
+          <li><a href="#clients">客户实践</a></li>
+          <li><a href="mailto:hr@yunqiao.tech">加入我们</a></li>
+          <li><a href="#contact">联系我们</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="legal">
+        <span>© 2026 云桥科技有限公司 版权所有</span>
+        <span>京ICP备20260028号-1</span>
+      </div>
+      <a class="to-top" href="#top">
+        回到顶部
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M9 15V4M4.5 8L9 3.5 13.5 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="footer-watermark" aria-hidden="true">YUNQIAO</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@latest/dist/motion.js" onerror="window.__motionFailed=true"></script>
+<script>
+(function () {
+  'use strict';
+
+  var doc = document.documentElement;
+  var M = window.Motion;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var motionOK = !reduceMotion && !window.__motionFailed && !!M && typeof M.animate === 'function' && typeof M.inView === 'function';
+  if (!motionOK) doc.classList.add('no-motion');
+
+  /* ---------------- 导航、滚动进度、移动端菜单 ---------------- */
+  var header = document.getElementById('siteHeader');
+  var progress = document.querySelector('.scroll-progress');
+  var menuToggle = document.querySelector('.menu-toggle');
+  var mobileMenu = document.getElementById('mobileMenu');
+  var menuOpen = false;
+
+  function updateScrollUI() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    if (header) header.classList.toggle('is-scrolled', y > 24 || menuOpen);
+    if (progress) {
+      var max = doc.scrollHeight - window.innerHeight;
+      var p = max > 0 ? Math.min(Math.max(y / max, 0), 1) : 0;
+      progress.style.transform = 'scaleX(' + p + ')';
+    }
+  }
+
+  function setMenu(open) {
+    menuOpen = open;
+    if (header) header.classList.toggle('menu-open', open);
+    document.body.classList.toggle('menu-open', open);
+    if (menuToggle) {
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? '关闭导航菜单' : '打开导航菜单');
+    }
+    updateScrollUI();
+  }
+
+  if (menuToggle) menuToggle.addEventListener('click', function () { setMenu(!menuOpen); });
+  if (mobileMenu) {
+    Array.prototype.forEach.call(mobileMenu.querySelectorAll('a'), function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menuOpen) { setMenu(false); if (menuToggle) menuToggle.focus(); }
+  });
+  window.addEventListener('scroll', updateScrollUI, { passive: true });
+  window.addEventListener('resize', function () {
+    if (menuOpen && window.innerWidth > 980) setMenu(false);
+    updateScrollUI();
+  }, { passive: true });
+  updateScrollUI();
+
+  /* ---------------- 核心产品：展开能力清单（布局动画） ---------------- */
+  var productGrid = document.getElementById('productGrid');
+  Array.prototype.forEach.call(document.querySelectorAll('.card-toggle'), function (btn) {
+    btn.addEventListener('click', function () {
+      var card = btn.closest('.product-card');
+      var detail = card ? card.querySelector('.product-detail') : null;
+      if (!card || !detail) return;
+      var willOpen = !card.classList.contains('is-open');
+      var label = btn.querySelector('.toggle-text');
+      var apply = function () {
+        card.classList.toggle('is-open', willOpen);
+        btn.setAttribute('aria-expanded', String(willOpen));
+        if (label) label.textContent = willOpen ? '收起能力清单' : '展开能力清单';
+        detail.hidden = !willOpen;
+      };
+      if (motionOK && productGrid && typeof M.animateLayout === 'function') {
+        M.animateLayout(productGrid, apply, { type: 'spring', stiffness: 250, damping: 30, mass: 1 })
+          .then(function () {
+            if (willOpen) {
+              M.animate(detail.querySelectorAll('li'), { opacity: [0, 1], y: [8, 0] }, {
+                type: 'spring', stiffness: 260, damping: 26, delay: M.stagger(0.04)
+              });
+            }
+          });
+      } else {
+        apply();
+      }
+    });
+  });
+
+  /* ---------------- 数据指标：数字滚轮 ---------------- */
+  var metricGrid = document.getElementById('metricGrid');
+  var metricEls = Array.prototype.slice.call(document.querySelectorAll('.metric'));
+  var metricData = [];
+
+  function buildReels(valueEl) {
+    var raw = valueEl.getAttribute('data-value') || '';
+    var suffix = valueEl.getAttribute('data-suffix') || '';
+    var reels = [];
+    valueEl.textContent = '';
+    raw.split('').forEach(function (ch, charIndex) {
+      if (ch === '.') {
+        var dot = document.createElement('span');
+        dot.className = 'num-dot';
+        dot.textContent = '.';
+        dot.setAttribute('aria-hidden', 'true');
+        valueEl.appendChild(dot);
+        return;
+      }
+      var digit = parseInt(ch, 10);
+      if (isNaN(digit)) return;
+      var reel = document.createElement('span');
+      reel.className = 'reel';
+      reel.setAttribute('aria-hidden', 'true');
+      var track = document.createElement('span');
+      track.className = 'reel-track';
+      var add = function (n) {
+        var d = document.createElement('span');
+        d.textContent = String(n);
+        track.appendChild(d);
+      };
+      for (var c = 0; c < 2; c++) for (var n = 0; n < 10; n++) add(n);
+      for (var k = 0; k <= digit; k++) add(k);
+      for (var b = 0; b < 10; b++) add(b);
+      reel.appendChild(track);
+      valueEl.appendChild(reel);
+      reels.push({ track: track, index: 20 + digit, charIndex: charIndex });
+    });
+    var suffixEl = null;
+    if (suffix) {
+      suffixEl = document.createElement('span');
+      suffixEl.className = 'num-suffix';
+      suffixEl.textContent = suffix;
+      suffixEl.setAttribute('aria-hidden', 'true');
+      valueEl.appendChild(suffixEl);
+    }
+    return { reels: reels, suffixEl: suffixEl };
+  }
+
+  if (motionOK) {
+    metricEls.forEach(function (metric) {
+      var valueEl = metric.querySelector('.metric-value');
+      if (!valueEl) return;
+      metricData.push({ metric: metric, built: buildReels(valueEl) });
+    });
+    if (metricGrid) {
+      M.inView(metricGrid, function () {
+        metricGrid.classList.add('is-live');
+        metricData.forEach(function (item, mIndex) {
+          item.built.reels.forEach(function (r, rIndex) {
+            M.animate(r.track, { y: ['0em', '-' + r.index + 'em'] }, {
+              type: 'spring', stiffness: 58, damping: 16, mass: 1,
+              delay: 0.12 + mIndex * 0.1 + rIndex * 0.06
+            });
+          });
+          if (item.built.suffixEl) {
+            M.animate(item.built.suffixEl, { opacity: [0, 1], y: [8, 0] }, {
+              type: 'spring', stiffness: 180, damping: 20, delay: 0.55 + mIndex * 0.1
+            });
+          }
+        });
+      }, { amount: 0.28 });
+    }
+  }
+
+  /* ---------------- 滚动触发 fade-up ---------------- */
+  if (motionOK) {
+    var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+    revealEls.forEach(function (el) {
+      M.inView(el, function () {
+        var delay = parseFloat(el.getAttribute('data-delay') || '0') || 0;
+        M.animate(el, { opacity: [0, 1], y: [28, 0] }, {
+          type: 'spring', stiffness: 115, damping: 19, mass: 0.95, delay: delay
+        });
+      }, { amount: 0.12, margin: '0px 0px -6% 0px' });
+    });
+  }
+
+  /* ---------------- Hero：逐字入场 + 底座层叠弹簧入场 ---------------- */
+  if (motionOK) {
+    var chars = document.querySelectorAll('.hero-title .char');
+    if (chars.length) {
+      M.animate(chars, { opacity: [0, 1], y: ['118%', '0%'], rotate: [3, 0] }, {
+        type: 'spring', stiffness: 185, damping: 24, mass: 0.9,
+        delay: M.stagger(0.045, { startDelay: 0.22 })
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-hero-fade]'), function (el, i) {
+      M.animate(el, { opacity: [0, 1], y: [18, 0] }, {
+        type: 'spring', stiffness: 130, damping: 20, mass: 0.9, delay: 0.6 + i * 0.09
+      });
+    });
+    var arcs = document.querySelector('.hero-arcs');
+    if (arcs) {
+      M.animate(arcs, { opacity: [0, 0.9], scale: [0.94, 1] }, {
+        duration: 1.5, ease: [0.22, 1, 0.36, 1], delay: 0.1
+      });
+    }
+    var topline = document.querySelector('.stack-topline');
+    if (topline) {
+      M.animate(topline, { opacity: [0, 1], y: [10, 0] }, {
+        type: 'spring', stiffness: 140, damping: 20, delay: 0.34
+      });
+    }
+    var stackLayers = Array.prototype.slice.call(document.querySelectorAll('[data-stack-layer]')).reverse();
+    stackLayers.forEach(function (el, i) {
+      M.animate(el, { opacity: [0, 1], y: [34, 0], scale: [0.96, 1] }, {
+        type: 'spring', stiffness: 165, damping: 21, mass: 0.9, delay: 0.42 + i * 0.11
+      });
+    });
+    var stackFoot = document.querySelector('.stack-foot');
+    if (stackFoot) {
+      M.animate(stackFoot, { opacity: [0, 1], y: [10, 0] }, {
+        type: 'spring', stiffness: 140, damping: 20, delay: 0.92
+      });
+    }
+  }
+})();
+</script>
+</body>
+</html>
