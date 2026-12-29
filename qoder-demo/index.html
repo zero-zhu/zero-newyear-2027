@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qoder 测试 Demo · PromptHub 实操单</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0e1626;color:#e8ecf3;line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:28px;margin:0 0 6px}.sub{color:#93a3bb;margin-bottom:24px}
+.bar{height:8px;background:#1c2942;border-radius:99px;overflow:hidden;margin:16px 0 28px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#c98b5e);transition:width .4s}
+.step{background:#16223a;border:1px solid #243453;border-radius:14px;padding:20px 22px;margin-bottom:16px}
+.step h2{font-size:18px;margin:0 0 8px;display:flex;align-items:center;gap:10px}
+.num{background:#c98b5e;color:#0e1626;width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;flex:none}
+.cost{margin-left:auto;font-size:13px;color:#7dd3fc;background:#12283f;padding:2px 10px;border-radius:99px}
+label.chk{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:6px 0}
+label.chk input{margin-top:6px;width:17px;height:17px;accent-color:#c98b5e}
+.done{opacity:.55}.done h2{text-decoration:line-through}
+pre{background:#0a1120;border:1px solid #243453;border-radius:10px;padding:14px;white-space:pre-wrap;font-size:14px}
+button{background:#c98b5e;color:#0e1626;border:0;border-radius:8px;padding:6px 14px;font-weight:600;cursor:pointer}
+.card{background:#0a1120;border:1px solid #243453;border-radius:10px;padding:12px 16px;margin:8px 0}
+.card b{color:#7dd3fc}.ok{color:#4ade80;font-size:14px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+.col{background:#0a1120;border:1px dashed #33456b;border-radius:10px;padding:10px;min-height:90px}
+.col h4{margin:0 0 8px;font-size:13px;color:#93a3bb}
+.mini{background:#1c2942;border-radius:8px;padding:6px 10px;margin:6px 0;font-size:13px;cursor:grab}
+@media(max-width:640px){.board{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><div class="wrap">
+<h1>Qoder 测试 Demo · PromptHub 提示词分享站</h1>
+<div class="sub">照着 7 步点，跑通 Qoder「项目」全流程：建项目 → 定规范 → 拆任务 → 派人 → 追踪 → AI 编码 → 验收交付。勾选每步看进度，预计总消耗 ≤50 Credits。</div>
+<div class="bar"><i id="prog"></i></div><div id="progText" class="sub"></div>
+
+<div class="step"><h2><span class="num">1</span>建项目<span class="cost">0 Credits</span></h2>
+<label class="chk"><input type="checkbox">Qoder「项目」→ 新建，名字填 <b>demo-PromptHub</b>，描述“测试项目管理全流程：提示词分享站”</label>
+<label class="chk"><input type="checkbox">记下当前 Credits 余额：<input id="bal" placeholder="如 3000" style="background:#0a1120;color:#fff;border:1px solid #33456b;border-radius:6px;padding:4px 8px;width:110px">（测完对账）</label></div>
+
+<div class="step"><h2><span class="num">2</span>定规范<span class="cost">0 Credits</span></h2>
+<label class="chk"><input type="checkbox">项目讨论里发置顶规范（点按钮复制原文）</label>
+<pre id="spec">技术栈：单页 HTML+原生 JS，数据存 localStorage，不引框架、不接后端。
+命名：文件小写连字符，函数小驼峰。
+每个 Issue 完成标准：功能能跑 + 自测截图 + 评论写明改了哪个文件。
+状态流转：待开始 → 进行中 → 待验收 → 已完成，不许跳步。</pre>
+<button onclick="copy('spec',this)">复制规范</button></div>
+
+<div class="step"><h2><span class="num">3</span>拆任务：建 5 张 Issue 卡<span class="cost">0 Credits</span></h2>
+<div id="cards"></div>
+<label class="chk"><input type="checkbox">5 张卡都建好，每张写了验收标准</label></div>
+
+<div class="step"><h2><span class="num">4</span>派活到个人<span class="cost">0 Credits</span></h2>
+<label class="chk"><input type="checkbox">每张卡指派负责人、设优先级、拖到「待开始」</label>
+<label class="chk"><input type="checkbox">发邀请链接给一位同事进项目，把第 5 张卡改派给他</label>
+<p style="color:#93a3bb">先在这里拖一拖，感受看板流转（可拖动卡片）：</p>
+<div class="board" id="board"></div></div>
+
+<div class="step"><h2><span class="num">5</span>做一张卡，走 AI 编码<span class="cost">约 7–12 Credits</span></h2>
+<label class="chk"><input type="checkbox">第 1 张卡拖到「进行中」，卡里 @ Agent 按规范生成登录弹窗</label>
+<label class="chk"><input type="checkbox">检查规范遵守：没引框架、命名小驼峰、数据存 localStorage</label></div>
+
+<div class="step"><h2><span class="num">6</span>追踪与验收<span class="cost">0 Credits</span></h2>
+<label class="chk"><input type="checkbox">卡拖到「待验收」，按验收标准逐条验，评论写结果，通过拖到「已完成」</label>
+<label class="chk"><input type="checkbox">在第 2 张卡评论里故意提一个修改意见，测评论往返</label></div>
+
+<div class="step"><h2><span class="num">7</span>交付收尾<span class="cost">0 Credits</span></h2>
+<label class="chk"><input type="checkbox">5 张卡全进「已完成」，讨论里发交付小结：做了什么、剩什么、实际消耗</label>
+<label class="chk"><input type="checkbox">对比第 1 步余额，算出这次实测消耗</label>
+<p class="ok">跑完即摸清：建项目、规范、拆 Issue、派人、邀请、看板流转、@ Agent、评论验收、交付小结。正式比赛照此放大即可。</p></div>
+</div>
+<script>
+const issues=[
+["登录弹窗","账号密码登录/注册（localStorage 存用户）。验收：注册后刷新仍是登录态，退出后变游客。"],
+["发布提示词","标题、分类下拉、标签、正文、公开/私有开关。验收：「我的」能看到，私有条目广场不出现。"],
+["广场列表","公开列表+分类筛选+关键词搜索+最新/最热排序。验收：切分类、搜关键词结果正确。"],
+["详情与复制分享","一键复制正文、分享复制链接、收藏、点赞与复制计数。验收：粘贴出来是原文，计数+1。"],
+["我的页面","我发布的（公开/私有分开）、我收藏的，可编辑删除、切换可见性。验收：私有改公开后广场立刻能搜到。"]];
+document.getElementById('cards').innerHTML=issues.map((c,i)=>`<div class="card"><b>${i+1}. ${c[0]}</b><br>${c[1]}</div>`).join('');
+const cols=["待开始","进行中","待验收","已完成"];
+document.getElementById('board').innerHTML=cols.map((c,i)=>`<div class="col" ondragover="event.preventDefault()" ondrop="drop(event)"><h4>${c}</h4>${i==0?issues.map(x=>`<div class="mini" draggable="true" ondragstart="drag(event)">${x[0]}</div>`).join(''):''}</div>`).join('');
+let dragEl;function drag(e){dragEl=e.target}function drop(e){e.currentTarget.appendChild(dragEl)}
+function copy(id,btn){navigator.clipboard.writeText(document.getElementById(id).innerText);btn.textContent='已复制 ✓';setTimeout(()=>btn.textContent='复制规范',1500)}
+const boxes=[...document.querySelectorAll('input[type=checkbox]')];
+function upd(){const d=boxes.filter(b=>b.checked).length;document.getElementById('prog').style.width=(d/boxes.length*100)+'%';
+document.getElementById('progText').textContent=`已完成 ${d} / ${boxes.length} 项`;
+document.querySelectorAll('.step').forEach(s=>{const bs=[...s.querySelectorAll('input[type=checkbox]')];s.classList.toggle('done',bs.length&&bs.every(b=>b.checked))});
+localStorage.setItem('qoder-demo-checks',JSON.stringify(boxes.map(b=>b.checked)))}
+try{JSON.parse(localStorage.getItem('qoder-demo-checks')||'[]').forEach((v,i)=>{if(boxes[i])boxes[i].checked=v})}catch(e){}
+boxes.forEach(b=>b.addEventListener('change',upd));upd();
+</script></body></html>
