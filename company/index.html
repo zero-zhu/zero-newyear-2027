@@ -989,14 +989,6 @@ svg{display:block}
   .orbit-spin{animation:none}
 }
 
-/* 炫酷增强 */
-body{background:#070d1a}
-.hero,header.hero{position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-40% -20%;background:radial-gradient(600px 300px at 20% 20%,rgba(56,189,248,.35),transparent 60%),radial-gradient(700px 350px at 85% 10%,rgba(192,132,252,.30),transparent 60%),radial-gradient(500px 300px at 60% 90%,rgba(251,191,36,.18),transparent 60%);filter:blur(10px);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
-@keyframes drift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.08)}}
-.hero h1{background:linear-gradient(92deg,#fff 10%,#7dd3fc 45%,#c084fc 70%,#fbbf24 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.card,.product-card{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
-.card:hover,.product-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(56,189,248,.25)}
 </style>
 </head>
 <body>
